@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trishna – The Craving Tales | Biratnagar's Premier Dining Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600;1,700&family=Inter:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --obsidian: #080809;
+  --midnight: #111115;
+  --charcoal: #191920;
+  --charcoal2: #1c1c24;
+  --gold: #C8922A;
+  --gold-light: #DFA840;
+  --gold-pale: #EDD070;
+  --champagne: #E8D4A0;
+  --cream: #F4ECD8;
+  --white: #FAFAF6;
+  --muted: #767688;
+  --muted2: #9A9AAC;
+  --glass: rgba(255,255,255,0.035);
+  --glass-hover: rgba(255,255,255,0.065);
+  --glass-border: rgba(200,146,42,0.18);
+  --glass-border-hover: rgba(200,146,42,0.4);
+  --shadow-gold: 0 20px 60px rgba(200,146,42,0.25);
+  --shadow-deep: 0 30px 80px rgba(0,0,0,0.7);
+}
+
+html { scroll-behavior: smooth; }
+body { font-family:'Inter',sans-serif; background:var(--obsidian); color:var(--cream); overflow-x:hidden; line-height:1.6; }
+::-webkit-scrollbar { width:3px; }
+::-webkit-scrollbar-track { background:var(--obsidian); }
+::-webkit-scrollbar-thumb { background:var(--gold); }
+img { display:block; }
+a { text-decoration:none; }
+
+/* ── UTILITIES ── */
+.eyebrow {
+  font-family:'Italiana',serif;
+  font-size:0.72rem; letter-spacing:0.45em; text-transform:uppercase;
+  color:var(--gold); display:block;
+}
+.gold-rule {
+  width:48px; height:1px; margin:1.4rem auto;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.gold-rule.left { margin-left:0; }
+.container { max-width:1320px; margin:0 auto; padding:0 2.5rem; }
+
+/* ── BUTTONS ── */
+.btn-gold {
+  display:inline-flex; align-items:center; gap:0.6rem;
+  background:var(--gold); color:var(--obsidian);
+  font-family:'Inter',sans-serif; font-size:0.72rem; font-weight:700;
+  letter-spacing:0.22em; text-transform:uppercase;
+  padding:1rem 2.4rem; border:none; cursor:pointer;
+  transition:all 0.35s cubic-bezier(0.4,0,0.2,1); position:relative; overflow:hidden;
+}
+.btn-gold::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent);
+  opacity:0; transition:opacity 0.3s;
+}
+.btn-gold:hover { background:var(--gold-pale); transform:translateY(-3px); box-shadow:var(--shadow-gold); }
+.btn-gold:hover::after { opacity:1; }
+.btn-ghost {
+  display:inline-flex; align-items:center; gap:0.6rem;
+  background:transparent; color:var(--cream);
+  font-family:'Inter',sans-serif; font-size:0.72rem; font-weight:500;
+  letter-spacing:0.18em; text-transform:uppercase;
+  padding:1rem 2.4rem; border:1px solid rgba(244,236,216,0.25); cursor:pointer;
+  transition:all 0.35s;
+}
+.btn-ghost:hover { border-color:var(--gold); color:var(--gold); transform:translateY(-3px); }
+
+/* ── NAVIGATION ── */
+#nav {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  padding:1.6rem 3rem;
+  display:flex; align-items:center; justify-content:space-between;
+  transition:all 0.5s ease;
+}
+#nav.scrolled {
+  background:rgba(8,8,9,0.94); backdrop-filter:blur(24px) saturate(180%);
+  border-bottom:1px solid var(--glass-border);
+  padding:0.85rem 3rem;
+  box-shadow:0 4px 40px rgba(0,0,0,0.5);
+}
+.nav-logo-wrap { display:flex; flex-direction:column; align-items:flex-start; }
+.nav-logo-main {
+  font-family:'Cormorant Garant',serif; font-size:1.45rem; font-weight:600;
+  color:var(--cream); letter-spacing:0.08em; line-height:1;
+}
+.nav-logo-main span { color:var(--gold); }
+.nav-logo-sub {
+  font-family:'Italiana',serif; font-size:0.58rem; letter-spacing:0.35em;
+  text-transform:uppercase; color:var(--muted2); margin-top:2px;
+}
+.nav-links { display:flex; gap:2.4rem; list-style:none; }
+.nav-links a {
+  font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase;
+  color:rgba(244,236,216,0.6); transition:color 0.3s; position:relative; padding-bottom:2px;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:0; left:0; width:0; height:1px;
+  background:var(--gold); transition:width 0.3s;
+}
+.nav-links a:hover { color:var(--gold); }
+.nav-links a:hover::after { width:100%; }
+.nav-reserve {
+  background:transparent; border:1px solid var(--gold); color:var(--gold);
+  font-family:'Inter',sans-serif; font-size:0.68rem; font-weight:600;
+  letter-spacing:0.2em; text-transform:uppercase; padding:0.65rem 1.5rem;
+  cursor:pointer; transition:all 0.3s;
+}
+.nav-reserve:hover { background:var(--gold); color:var(--obsidian); }
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+.hamburger span { width:22px; height:1px; background:var(--cream); display:block; transition:all 0.3s; }
+
+/* ── MOBILE NAV ── */
+.mobile-nav {
+  display:none; position:fixed; inset:0; z-index:999;
+  background:rgba(8,8,9,0.97); backdrop-filter:blur(24px);
+  flex-direction:column; align-items:center; justify-content:center; gap:2.2rem;
+}
+.mobile-nav.open { display:flex; animation:fadeIn 0.3s ease; }
+.mobile-nav a {
+  font-family:'Cormorant Garant',serif; font-size:2.8rem; font-weight:400;
+  color:var(--cream); letter-spacing:0.04em; transition:color 0.2s;
+}
+.mobile-nav a:hover { color:var(--gold); }
+.mobile-nav-close {
+  position:absolute; top:2rem; right:2.5rem; background:none; border:none;
+  color:rgba(244,236,216,0.5); font-size:1.5rem; cursor:pointer; line-height:1;
+}
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+/* ── HERO ── */
+#hero {
+  height:100vh; min-height:680px; position:relative;
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden;
+}
+.hero-bg {
+  position:absolute; inset:0; z-index:0;
+  background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=90');
+  background-size:cover; background-position:center;
+  transform:scale(1.08);
+  animation:heroKen 22s ease-in-out infinite alternate;
+  filter:brightness(0.45) saturate(1.1);
+}
+@keyframes heroKen { from{transform:scale(1.08) translateX(0)} to{transform:scale(1.15) translateX(-2%)} }
+.hero-vignette {
+  position:absolute; inset:0; z-index:1;
+  background:
+    radial-gradient(ellipse at center, transparent 20%, rgba(8,8,9,0.5) 80%),
+    linear-gradient(to bottom, rgba(8,8,9,0.2) 0%, rgba(8,8,9,0.0) 30%, rgba(8,8,9,0.0) 60%, rgba(8,8,9,0.85) 100%),
+    linear-gradient(to right, rgba(8,8,9,0.3) 0%, transparent 40%, transparent 60%, rgba(8,8,9,0.3) 100%);
+}
+.hero-glow {
+  position:absolute; inset:0; z-index:2;
+  background:
+    radial-gradient(ellipse at 50% 60%, rgba(200,146,42,0.08) 0%, transparent 65%),
+    radial-gradient(ellipse at 20% 80%, rgba(200,146,42,0.05) 0%, transparent 40%);
+}
+.hero-noise {
+  position:absolute; inset:0; z-index:3; opacity:0.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+.hero-content {
+  position:relative; z-index:4; text-align:center;
+  padding:0 2rem; max-width:1000px; width:100%;
+  display:flex; flex-direction:column; align-items:center;
+}
+.hero-tagline {
+  font-family:'Italiana',serif; font-size:0.76rem; letter-spacing:0.55em;
+  text-transform:uppercase; color:var(--gold);
+  opacity:0; animation:riseUp 1s 0.4s cubic-bezier(0.4,0,0.2,1) forwards;
+  margin-bottom:1.8rem;
+}
+.hero-title-wrap {
+  opacity:0; animation:riseUp 1s 0.65s cubic-bezier(0.4,0,0.2,1) forwards;
+  margin-bottom:1rem;
+}
+.hero-title {
+  font-family:'Cormorant Garant',serif; font-weight:300;
+  font-size:clamp(4rem,9.5vw,8rem); line-height:0.95;
+  color:var(--white); letter-spacing:-0.01em;
+}
+.hero-title .italic-line {
+  display:block; font-style:italic; font-weight:300;
+  color:var(--gold-pale); font-size:clamp(2.8rem,6.5vw,5.5rem);
+  letter-spacing:0.02em; margin-top:0.2rem;
+}
+.hero-subtitle-ornament {
+  display:flex; align-items:center; gap:1.2rem;
+  opacity:0; animation:riseUp 1s 0.9s cubic-bezier(0.4,0,0.2,1) forwards;
+  margin-bottom:0.8rem;
+}
+.hero-ornament-line { flex:1; height:1px; max-width:80px; background:linear-gradient(90deg,transparent,rgba(200,146,42,0.5)); }
+.hero-ornament-line.right { background:linear-gradient(90deg,rgba(200,146,42,0.5),transparent); }
+.hero-sub-text {
+  font-family:'Italiana',serif; font-size:clamp(1rem,2vw,1.3rem);
+  letter-spacing:0.25em; color:var(--champagne); white-space:nowrap;
+}
+.hero-desc {
+  font-size:0.88rem; color:rgba(244,236,216,0.6); max-width:460px;
+  letter-spacing:0.04em; line-height:1.9;
+  opacity:0; animation:riseUp 1s 1.1s cubic-bezier(0.4,0,0.2,1) forwards;
+  margin-bottom:2.8rem;
+}
+.hero-ctas {
+  display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; align-items:center;
+  opacity:0; animation:riseUp 1s 1.3s cubic-bezier(0.4,0,0.2,1) forwards;
+  margin-bottom:2rem;
+}
+.hero-social {
+  display:flex; gap:0.8rem; align-items:center;
+  opacity:0; animation:riseUp 1s 1.6s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+.hero-social-label {
+  font-size:0.6rem; letter-spacing:0.25em; text-transform:uppercase;
+  color:rgba(244,236,216,0.3); margin-right:0.4rem;
+}
+.hero-social-icon {
+  width:36px; height:36px; border:1px solid rgba(200,146,42,0.25);
+  display:flex; align-items:center; justify-content:center;
+  color:rgba(244,236,216,0.5); transition:all 0.3s; border-radius:0;
+  font-size:0.75rem; font-weight:600;
+}
+.hero-social-icon:hover { border-color:var(--gold); color:var(--gold); background:rgba(200,146,42,0.1); transform:translateY(-3px); }
+.hero-scroll {
+  position:absolute; bottom:2.8rem; left:50%; transform:translateX(-50%);
+  z-index:4; display:flex; flex-direction:column; align-items:center; gap:0.5rem;
+  opacity:0; animation:riseUp 1s 2s forwards;
+}
+.hero-scroll span { font-size:0.6rem; letter-spacing:0.35em; text-transform:uppercase; color:rgba(244,236,216,0.3); }
+.hero-scroll-line { width:1px; height:55px; background:linear-gradient(to bottom,var(--gold),transparent); animation:scrollPulse 2s ease-in-out infinite; }
+@keyframes scrollPulse { 0%,100%{transform:scaleY(1);opacity:0.8} 50%{transform:scaleY(0.5);opacity:0.2} }
+.hero-badges {
+  position:absolute; bottom:3.5rem; right:3.5rem; z-index:4;
+  opacity:0; animation:riseUp 1s 1.8s forwards;
+}
+.hero-badge-item {
+  display:flex; flex-direction:column; align-items:flex-end;
+  background:rgba(8,8,9,0.6); backdrop-filter:blur(12px);
+  border:1px solid var(--glass-border); padding:0.8rem 1.2rem;
+}
+.hero-badge-num {
+  font-family:'Cormorant Garant',serif; font-size:2rem; font-weight:500;
+  color:var(--gold-pale); line-height:1;
+}
+.hero-badge-lbl { font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); }
+@keyframes riseUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── MARQUEE BAND ── */
+.marquee-band {
+  background:var(--gold); padding:0.75rem 0; overflow:hidden;
+  position:relative; z-index:5;
+}
+.marquee-track {
+  display:flex; width:max-content;
+  animation:marqueeScroll 30s linear infinite;
+}
+.marquee-track span {
+  font-family:'Italiana',serif; font-size:0.8rem; letter-spacing:0.25em;
+  text-transform:uppercase; color:var(--obsidian); padding:0 2.5rem;
+  white-space:nowrap;
+}
+.marquee-dot { color:var(--obsidian); opacity:0.4; padding:0 0.3rem; }
+@keyframes marqueeScroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── SECTION BASE ── */
+section { padding:8rem 0; }
+.section-head { text-align:center; margin-bottom:5rem; }
+.section-head .eyebrow { margin-bottom:1.2rem; }
+.section-title {
+  font-family:'Cormorant Garant',serif; font-weight:400;
+  font-size:clamp(2.6rem,4.5vw,4.2rem); line-height:1.08;
+  color:var(--white);
+}
+.section-title em { font-style:italic; color:var(--gold-pale); font-weight:300; }
+.section-body {
+  font-size:0.87rem; color:rgba(244,236,216,0.55); max-width:520px;
+  margin:1.2rem auto 0; line-height:1.95; letter-spacing:0.02em;
+}
+
+/* ── ABOUT ── */
+#about { background:var(--midnight); }
+.about-wrap { display:grid; grid-template-columns:1fr 1fr; gap:7rem; align-items:center; }
+.about-visual { position:relative; }
+.about-imgs {
+  display:grid; grid-template-columns:1fr 1fr; grid-template-rows:260px 200px;
+  gap:8px;
+}
+.about-img {
+  overflow:hidden; position:relative;
+}
+.about-img:first-child { grid-row:span 2; }
+.about-img img { width:100%; height:100%; object-fit:cover; filter:brightness(0.85) saturate(1.1); transition:transform 0.8s ease,filter 0.5s; }
+.about-img:hover img { transform:scale(1.04); filter:brightness(0.9) saturate(1.2); }
+.about-gold-seal {
+  position:absolute; bottom:-1.5rem; right:-1.5rem; z-index:2;
+  width:110px; height:110px;
+  background:var(--gold);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+}
+.about-gold-seal .num {
+  font-family:'Cormorant Garant',serif; font-size:1.6rem; font-weight:700;
+  color:var(--obsidian); line-height:1;
+}
+.about-gold-seal .lbl { font-size:0.52rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--obsidian); font-weight:700; }
+.about-copy { }
+.about-copy .eyebrow { margin-bottom:1rem; }
+.about-copy .section-title { text-align:left; font-size:clamp(2.2rem,3.5vw,3rem); }
+.about-copy .gold-rule.left { margin:1.4rem 0; }
+.about-copy p { font-size:0.86rem; color:rgba(244,236,216,0.62); line-height:2; margin-bottom:1.2rem; }
+.about-pillars { display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; margin:2rem 0; }
+.pillar {
+  display:flex; align-items:center; gap:0.8rem;
+  padding:0.8rem 1rem;
+  border:1px solid rgba(200,146,42,0.12);
+  background:var(--glass); transition:all 0.3s;
+}
+.pillar:hover { border-color:var(--glass-border-hover); background:var(--glass-hover); }
+.pillar-dot { width:5px; height:5px; background:var(--gold); border-radius:50%; flex-shrink:0; }
+.pillar span { font-size:0.77rem; letter-spacing:0.06em; color:var(--champagne); }
+
+/* ── EXPERIENCES ── */
+#experiences { background:var(--obsidian); position:relative; overflow:hidden; }
+#experiences::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at 50% 100%, rgba(200,146,42,0.07) 0%, transparent 60%);
+  pointer-events:none;
+}
+.exp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(200,146,42,0.1); }
+.exp-card {
+  background:var(--midnight); padding:3.5rem 2.5rem;
+  position:relative; overflow:hidden; cursor:default;
+  transition:background 0.4s;
+}
+.exp-card::before {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform:scaleX(0); transform-origin:left; transition:transform 0.5s ease;
+}
+.exp-card:hover::before { transform:scaleX(1); }
+.exp-card:hover { background:rgba(22,22,30,0.95); }
+.exp-card-img {
+  width:100%; height:200px; object-fit:cover; margin-bottom:2rem;
+  filter:brightness(0.75) saturate(1.1);
+  transition:filter 0.5s, transform 0.5s;
+  overflow:hidden;
+}
+.exp-card:hover .exp-card-img { filter:brightness(0.9) saturate(1.3); }
+.exp-num {
+  font-family:'Cormorant Garant',serif; font-size:3.5rem; font-weight:300;
+  color:rgba(200,146,42,0.15); line-height:1; margin-bottom:1rem;
+  position:absolute; top:1.5rem; right:2rem;
+}
+.exp-card h3 {
+  font-family:'Cormorant Garant',serif; font-size:1.7rem; font-weight:500;
+  color:var(--white); margin-bottom:0.8rem; line-height:1.2;
+}
+.exp-card p { font-size:0.82rem; color:rgba(244,236,216,0.5); line-height:1.85; margin-bottom:1.5rem; }
+.exp-tag { font-size:0.63rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); }
+
+/* ── MENU ── */
+#menu { background:var(--charcoal); }
+.menu-filter-row {
+  display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:center; margin-bottom:3.5rem;
+}
+.mf-btn {
+  background:transparent; border:1px solid rgba(200,146,42,0.2);
+  color:rgba(244,236,216,0.5); font-family:'Inter',sans-serif;
+  font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase;
+  padding:0.55rem 1.3rem; cursor:pointer; transition:all 0.3s;
+}
+.mf-btn:hover { border-color:rgba(200,146,42,0.5); color:var(--champagne); }
+.mf-btn.active { background:var(--gold); border-color:var(--gold); color:var(--obsidian); font-weight:700; }
+.menu-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.2rem; }
+.menu-card {
+  background:var(--midnight); border:1px solid transparent;
+  transition:all 0.4s cubic-bezier(0.4,0,0.2,1); overflow:hidden; position:relative;
+}
+.menu-card:hover { border-color:var(--glass-border); transform:translateY(-6px); box-shadow:0 24px 60px rgba(0,0,0,0.55); }
+.menu-card-photo {
+  width:100%; height:190px; object-fit:cover;
+  transition:transform 0.6s ease; display:block;
+  background:var(--charcoal);
+}
+.menu-card:hover .menu-card-photo { transform:scale(1.06); }
+.menu-card-img-wrap { overflow:hidden; position:relative; }
+.menu-badge {
+  position:absolute; top:0.75rem; left:0.75rem;
+  background:var(--gold); color:var(--obsidian);
+  font-family:'Inter',sans-serif; font-size:0.58rem; font-weight:800;
+  letter-spacing:0.1em; text-transform:uppercase; padding:0.25rem 0.65rem;
+  z-index:2;
+}
+.menu-badge.sig { background:var(--charcoal); color:var(--gold); border:1px solid rgba(200,146,42,0.4); }
+.menu-card-body { padding:1.3rem 1.3rem 1.4rem; }
+.menu-card-name {
+  font-family:'Cormorant Garant',serif; font-size:1.15rem; font-weight:500;
+  color:var(--white); margin-bottom:0.35rem; line-height:1.2;
+}
+.menu-card-desc { font-size:0.74rem; color:var(--muted); line-height:1.7; margin-bottom:0.9rem; }
+.menu-card-foot { display:flex; align-items:center; justify-content:space-between; }
+.menu-price { font-family:'Cormorant Garant',serif; font-size:1.1rem; color:var(--gold); }
+.menu-cat-tag {
+  font-size:0.58rem; letter-spacing:0.12em; text-transform:uppercase;
+  color:rgba(244,236,216,0.25); border:1px solid rgba(244,236,216,0.12);
+  padding:0.2rem 0.55rem;
+}
+
+/* ── EVENTS ── */
+#events { background:var(--midnight); position:relative; overflow:hidden; }
+#events::after {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.events-layout { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+.event-card {
+  background:var(--glass); border:1px solid var(--glass-border);
+  backdrop-filter:blur(8px); padding:2.5rem;
+  display:grid; grid-template-columns:80px 1fr; gap:2rem; align-items:start;
+  transition:all 0.35s; position:relative; overflow:hidden;
+}
+.event-card::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(200,146,42,0.06),transparent);
+  opacity:0; transition:opacity 0.3s;
+}
+.event-card:hover { border-color:var(--glass-border-hover); transform:translateY(-4px); box-shadow:0 20px 50px rgba(0,0,0,0.4); }
+.event-card:hover::before { opacity:1; }
+.event-date { text-align:center; border-right:1px solid var(--glass-border); padding-right:2rem; }
+.event-date .day { font-family:'Cormorant Garant',serif; font-size:3rem; font-weight:300; color:var(--white); line-height:1; }
+.event-date .month { font-size:0.62rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); }
+.event-body h3 { font-family:'Cormorant Garant',serif; font-size:1.45rem; font-weight:500; color:var(--white); margin-bottom:0.6rem; }
+.event-body p { font-size:0.8rem; color:var(--muted); line-height:1.75; margin-bottom:1.2rem; }
+.event-chips { display:flex; gap:0.6rem; flex-wrap:wrap; }
+.chip { font-size:0.62rem; letter-spacing:0.1em; text-transform:uppercase; padding:0.22rem 0.7rem; border:1px solid rgba(200,146,42,0.25); color:var(--champagne); }
+
+/* ── FOOD STORY (full-bleed split) ── */
+#foodstory { padding:0; }
+.fs-grid { display:grid; grid-template-columns:1fr 1fr; min-height:600px; }
+.fs-image { overflow:hidden; position:relative; }
+.fs-image img { width:100%; height:100%; object-fit:cover; filter:brightness(0.75); transition:transform 8s ease; }
+.fs-image:hover img { transform:scale(1.03); }
+.fs-copy {
+  background:var(--charcoal2); display:flex; flex-direction:column;
+  justify-content:center; padding:5rem;
+}
+.fs-copy .eyebrow { margin-bottom:1.2rem; }
+.fs-copy h2 { font-family:'Cormorant Garant',serif; font-size:clamp(2rem,3vw,3rem); font-weight:400; color:var(--white); margin-bottom:1.5rem; line-height:1.1; }
+.fs-copy h2 em { font-style:italic; color:var(--gold-pale); }
+.fs-copy p { font-size:0.85rem; color:rgba(244,236,216,0.6); line-height:2; margin-bottom:1.2rem; }
+.fs-stats { display:flex; gap:2.5rem; margin-top:2.5rem; }
+.fs-stat .num { font-family:'Cormorant Garant',serif; font-size:2.5rem; font-weight:300; color:var(--gold-pale); line-height:1; }
+.fs-stat .lbl { font-size:0.62rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); margin-top:0.3rem; }
+
+/* ── GALLERY ── */
+#gallery { background:var(--obsidian); }
+.gallery-mosaic {
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-template-rows:240px 240px 240px 260px;
+  gap:5px;
+}
+.gm-item { overflow:hidden; position:relative; cursor:pointer; }
+.gm-item:nth-child(1) { grid-column:span 5; grid-row:span 2; }
+.gm-item:nth-child(2) { grid-column:span 4; grid-row:span 1; }
+.gm-item:nth-child(3) { grid-column:span 3; grid-row:span 1; }
+.gm-item:nth-child(4) { grid-column:span 4; grid-row:span 1; }
+.gm-item:nth-child(5) { grid-column:span 3; grid-row:span 1; }
+.gm-item:nth-child(6) { grid-column:span 4; grid-row:span 1; }
+.gm-item:nth-child(7) { grid-column:span 4; grid-row:span 1; }
+.gm-item:nth-child(8) { grid-column:span 4; grid-row:span 1; }
+.gm-item:nth-child(9) { grid-column:span 6; grid-row:span 1; }
+.gm-item:nth-child(10) { grid-column:span 6; grid-row:span 1; }
+.gm-item img,.gm-item video { width:100%; height:100%; object-fit:cover; transition:transform 0.7s ease; filter:brightness(0.82); }
+.gm-item:hover img,.gm-item:hover video { transform:scale(1.08); filter:brightness(1); }
+.gm-play-icon {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:56px; height:56px; border-radius:50%;
+  background:rgba(200,146,42,0.85); backdrop-filter:blur(6px);
+  display:flex; align-items:center; justify-content:center;
+  transition:all 0.35s ease; z-index:2; pointer-events:none;
+}
+.gm-play-icon::after {
+  content:''; display:block; width:0; height:0;
+  border-style:solid; border-width:10px 0 10px 18px;
+  border-color:transparent transparent transparent var(--obsidian);
+  margin-left:4px;
+}
+.gm-item:hover .gm-play-icon { background:rgba(200,146,42,1); transform:translate(-50%,-50%) scale(1.15); }
+.gm-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top,rgba(8,8,9,0.7) 0%,transparent 45%);
+  opacity:0; transition:opacity 0.4s;
+  display:flex; align-items:flex-end; padding:1.2rem;
+}
+.gm-item:hover .gm-overlay { opacity:1; }
+.gm-overlay span { font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); }
+
+/* ── REVIEWS ── */
+#reviews { background:var(--midnight); }
+.rating-showcase {
+  display:flex; align-items:center; justify-content:center; gap:3rem;
+  margin-bottom:4.5rem; padding:3rem;
+  background:var(--glass); border:1px solid var(--glass-border);
+  max-width:600px; margin-left:auto; margin-right:auto; margin-bottom:4.5rem;
+}
+.rating-big {
+  text-align:center;
+}
+.rating-big .num {
+  font-family:'Cormorant Garant',serif; font-size:5.5rem; font-weight:300;
+  color:var(--gold); line-height:1;
+}
+.rating-big .stars { color:var(--gold); font-size:1.2rem; letter-spacing:0.1em; margin:0.3rem 0; }
+.rating-big .count { font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); }
+.rating-divider { width:1px; height:80px; background:var(--glass-border); }
+.rating-breakdown { display:flex; flex-direction:column; gap:0.5rem; }
+.rb-row { display:flex; align-items:center; gap:0.8rem; }
+.rb-star { font-size:0.68rem; color:var(--gold); width:12px; }
+.rb-bar { flex:1; height:3px; background:rgba(200,146,42,0.12); border-radius:2px; overflow:hidden; width:100px; }
+.rb-fill { height:100%; background:var(--gold); border-radius:2px; transition:width 1.5s ease; }
+.rb-pct { font-size:0.68rem; color:var(--muted); width:28px; text-align:right; }
+
+.reviews-ribbon { overflow:hidden; position:relative; }
+.reviews-ribbon::before,.reviews-ribbon::after {
+  content:''; position:absolute; top:0; bottom:0; width:100px; z-index:2;
+}
+.reviews-ribbon::before { left:0; background:linear-gradient(to right,var(--midnight),transparent); }
+.reviews-ribbon::after { right:0; background:linear-gradient(to left,var(--midnight),transparent); }
+.reviews-scroll { display:flex; gap:1.5rem; animation:scrollRev 42s linear infinite; width:max-content; }
+.reviews-scroll:hover { animation-play-state:paused; }
+@keyframes scrollRev { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.review-tile {
+  width:340px; flex-shrink:0; padding:2.2rem;
+  background:var(--charcoal); border:1px solid rgba(200,146,42,0.08);
+  transition:border-color 0.3s;
+}
+.review-tile:hover { border-color:rgba(200,146,42,0.28); }
+.rt-header { display:flex; align-items:center; gap:1rem; margin-bottom:1rem; }
+.rt-avatar {
+  width:44px; height:44px; border-radius:50%; flex-shrink:0;
+  background:linear-gradient(135deg,var(--gold),var(--gold-pale));
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Cormorant Garant',serif; font-size:1.1rem; font-weight:600; color:var(--obsidian);
+}
+.rt-name { font-size:0.84rem; font-weight:500; color:var(--white); }
+.rt-date { font-size:0.68rem; color:var(--muted); }
+.rt-stars { color:var(--gold); font-size:0.78rem; margin-bottom:0.8rem; letter-spacing:0.08em; }
+.rt-text { font-size:0.8rem; color:rgba(244,236,216,0.6); line-height:1.8; font-style:italic; }
+
+/* ── RESERVATION ── */
+#reservation { background:var(--obsidian); position:relative; overflow:hidden; }
+#reservation::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse at 15% 50%, rgba(200,146,42,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 50%, rgba(200,146,42,0.04) 0%, transparent 55%);
+}
+.res-wrap { display:grid; grid-template-columns:1fr 1.15fr; gap:6rem; align-items:start; position:relative; z-index:1; }
+.res-left .eyebrow { margin-bottom:1rem; }
+.res-left .section-title { text-align:left; font-size:clamp(2rem,3.2vw,3rem); }
+.res-left .gold-rule.left { margin:1.4rem 0; }
+.res-left p { font-size:0.85rem; color:rgba(244,236,216,0.58); line-height:1.95; margin-bottom:2.5rem; }
+.res-contacts { display:flex; flex-direction:column; gap:1.4rem; }
+.res-ci { display:flex; align-items:center; gap:1rem; }
+.res-ci-icon { font-size:1rem; width:40px; text-align:center; flex-shrink:0; }
+.res-ci-label { font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); }
+.res-ci-val { font-size:0.86rem; color:var(--cream); }
+.res-form-box {
+  background:var(--glass); border:1px solid var(--glass-border);
+  backdrop-filter:blur(20px); padding:3.2rem;
+}
+.res-form-box h3 { font-family:'Cormorant Garant',serif; font-size:1.8rem; font-weight:500; color:var(--white); margin-bottom:0.3rem; }
+.res-form-box > p { font-size:0.76rem; color:var(--muted); margin-bottom:2rem; }
+.res-tabs { display:flex; border-bottom:1px solid var(--glass-border); margin-bottom:2rem; }
+.res-tab {
+  flex:1; text-align:center; padding:0.7rem; background:none; border:none;
+  font-family:'Inter',sans-serif; font-size:0.67rem; letter-spacing:0.15em; text-transform:uppercase;
+  color:var(--muted); cursor:pointer; transition:all 0.3s; border-bottom:2px solid transparent;
+}
+.res-tab.active { color:var(--gold); border-bottom-color:var(--gold); }
+.f-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
+.f-grp { margin-bottom:1rem; }
+.f-grp label { display:block; font-size:0.63rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(244,236,216,0.45); margin-bottom:0.4rem; }
+.f-grp input,.f-grp select,.f-grp textarea {
+  width:100%; background:rgba(255,255,255,0.03); border:1px solid rgba(200,146,42,0.18);
+  color:var(--cream); padding:0.78rem 1rem;
+  font-size:0.83rem; font-family:'Inter',sans-serif; transition:all 0.3s; outline:none; appearance:none;
+}
+.f-grp input::placeholder { color:var(--muted); }
+.f-grp input:focus,.f-grp select:focus,.f-grp textarea:focus { border-color:var(--gold); background:rgba(200,146,42,0.04); }
+.f-grp select option { background:var(--charcoal); }
+.f-grp textarea { resize:vertical; min-height:75px; }
+.f-submit {
+  width:100%; background:var(--gold); color:var(--obsidian);
+  font-family:'Inter',sans-serif; font-size:0.73rem; font-weight:700;
+  letter-spacing:0.22em; text-transform:uppercase; padding:1.1rem;
+  border:none; cursor:pointer; transition:all 0.3s; margin-top:0.5rem;
+}
+.f-submit:hover { background:var(--gold-pale); transform:translateY(-2px); box-shadow:var(--shadow-gold); }
+
+/* ── CONTACT ── */
+#contact { background:var(--charcoal2); padding:6rem 0; }
+.contact-wrap { display:grid; grid-template-columns:1fr 1.6fr; gap:5rem; align-items:start; }
+.contact-info h2 { font-family:'Cormorant Garant',serif; font-size:2.4rem; font-weight:400; color:var(--white); margin-bottom:1.4rem; }
+.contact-info h2 em { font-style:italic; color:var(--gold-pale); }
+.gold-rule { width:48px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:0 0 2rem; }
+.contact-items { display:flex; flex-direction:column; gap:1.3rem; margin-bottom:2.5rem; }
+.ci { display:flex; gap:1rem; align-items:flex-start; }
+.ci-icon { font-size:1rem; flex-shrink:0; margin-top:1px; }
+.ci-label { font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); }
+.ci-val { font-size:0.86rem; color:var(--cream); line-height:1.5; }
+.socials { display:flex; gap:0.7rem; }
+.soc-btn {
+  width:40px; height:40px; border:1px solid var(--glass-border);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--muted); transition:all 0.3s; font-size:0.8rem; font-weight:600;
+}
+.soc-btn:hover { border-color:var(--gold); color:var(--gold); background:rgba(200,146,42,0.08); transform:translateY(-3px); }
+.map-box { height:400px; position:relative; border:1px solid var(--glass-border); overflow:hidden; }
+.map-box iframe { width:100%; height:100%; border:none; filter:brightness(0.75) saturate(0.7) contrast(1.1); }
+.map-tag {
+  position:absolute; bottom:1.2rem; left:1.2rem;
+  background:rgba(8,8,9,0.88); backdrop-filter:blur(12px);
+  border:1px solid var(--glass-border); padding:0.9rem 1.3rem;
+}
+.map-tag .name { font-family:'Cormorant Garant',serif; font-size:1rem; color:var(--white); }
+.map-tag .addr { font-size:0.7rem; color:var(--muted); }
+
+/* ── FOOTER ── */
+footer { background:var(--obsidian); border-top:1px solid var(--glass-border); padding:5rem 0 2.5rem; }
+.footer-main { display:grid; grid-template-columns:2.2fr 1fr 1fr 1fr; gap:3.5rem; margin-bottom:4rem; }
+.footer-brand .logo { font-family:'Cormorant Garant',serif; font-size:1.6rem; font-weight:500; color:var(--cream); display:block; margin-bottom:0.3rem; }
+.footer-brand .logo span { color:var(--gold); }
+.footer-brand .sub { font-family:'Italiana',serif; font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--muted); margin-bottom:1.2rem; }
+.footer-brand p { font-size:0.79rem; color:rgba(244,236,216,0.38); line-height:1.85; max-width:250px; }
+.footer-col h4 { font-family:'Italiana',serif; font-size:0.68rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--gold); margin-bottom:1.3rem; }
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:0.65rem; }
+.footer-col ul a { font-size:0.79rem; color:rgba(244,236,216,0.38); transition:color 0.2s; }
+.footer-col ul a:hover { color:var(--cream); }
+.footer-bottom { border-top:1px solid rgba(200,146,42,0.1); padding-top:2rem; display:flex; justify-content:space-between; font-size:0.7rem; color:rgba(244,236,216,0.25); }
+
+/* ── FLOATING CTA ── */
+.float-btn {
+  position:fixed; bottom:2rem; right:2rem; z-index:900;
+  background:var(--gold); color:var(--obsidian);
+  font-family:'Inter',sans-serif; font-size:0.67rem; font-weight:700;
+  letter-spacing:0.18em; text-transform:uppercase;
+  padding:0.9rem 1.7rem; border:none; cursor:pointer;
+  box-shadow:0 8px 30px rgba(200,146,42,0.4); transition:all 0.3s;
+  display:none;
+}
+.float-btn:hover { background:var(--gold-pale); transform:translateY(-3px); box-shadow:0 14px 45px rgba(200,146,42,0.55); }
+.float-btn.show { display:block; animation:popIn 0.35s cubic-bezier(0.4,0,0.2,1); }
+@keyframes popIn { from{transform:scale(0.8) translateY(8px);opacity:0} to{transform:scale(1) translateY(0);opacity:1} }
+
+/* ── TOAST ── */
+.toast {
+  position:fixed; bottom:6.5rem; right:2rem; z-index:1100;
+  background:var(--gold); color:var(--obsidian);
+  font-size:0.8rem; font-weight:600; padding:1rem 1.6rem;
+  display:none; box-shadow:var(--shadow-gold);
+  animation:toastIn 0.3s ease;
+}
+.toast.show { display:block; }
+@keyframes toastIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── LIGHTBOX ── */
+.lb { position:fixed; inset:0; z-index:2000; background:rgba(0,0,0,0.95); display:none; align-items:center; justify-content:center; }
+.lb.open { display:flex; }
+.lb-inner { position:relative; max-width:90vw; }
+.lb-inner img { max-width:90vw; max-height:88vh; object-fit:contain; }
+.lb-inner video { max-width:90vw; max-height:88vh; object-fit:contain; }
+.lb-close { position:absolute; top:-2.5rem; right:0; background:none; border:none; color:var(--cream); font-size:1.6rem; cursor:pointer; }
+
+/* ── REVEAL ── */
+.rv { opacity:0; transform:translateY(36px); transition:opacity 0.85s ease, transform 0.85s ease; }
+.rv.in { opacity:1; transform:translateY(0); }
+.rv.d1 { transition-delay:0.1s; } .rv.d2 { transition-delay:0.2s; } .rv.d3 { transition-delay:0.3s; } .rv.d4 { transition-delay:0.4s; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .menu-grid { grid-template-columns:repeat(3,1fr); }
+  .footer-main { grid-template-columns:1fr 1fr; }
+  .about-wrap { gap:4rem; }
+}
+@media(max-width:900px){
+  #nav { padding:1rem 1.5rem; }
+  #nav.scrolled { padding:0.7rem 1.5rem; }
+  .nav-links,.nav-reserve { display:none; }
+  .hamburger { display:flex; }
+  .hero-badges { display:none; }
+  .about-wrap { grid-template-columns:1fr; gap:3rem; }
+  .about-imgs { grid-template-rows:220px 180px; }
+  .exp-grid { grid-template-columns:1fr; }
+  .menu-grid { grid-template-columns:repeat(2,1fr); }
+  .events-layout { grid-template-columns:1fr; }
+  .fs-grid { grid-template-columns:1fr; }
+  .fs-image { height:340px; }
+  .gallery-mosaic { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+  .gm-item { grid-column:span 1 !important; grid-row:span 1 !important; height:200px; }
+  .gm-item:nth-child(1) { grid-column:span 2 !important; grid-row:span 1 !important; height:280px; }
+  .res-wrap { grid-template-columns:1fr; gap:3rem; }
+  .contact-wrap { grid-template-columns:1fr; }
+  .footer-main { grid-template-columns:1fr; gap:2rem; }
+  .footer-bottom { flex-direction:column; gap:0.5rem; text-align:center; }
+  .f-row { grid-template-columns:1fr; }
+  .container { padding:0 1.5rem; }
+  section { padding:5.5rem 0; }
+}
+@media(max-width:600px){
+  .menu-grid { grid-template-columns:1fr; }
+  .hero-ctas { flex-direction:column; align-items:center; }
+  .fs-copy { padding:3rem 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo-wrap">
+    <div class="nav-logo-main">Trishna <span>✦</span></div>
+    <div class="nav-logo-sub">The Craving Tales</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experiences">Experiences</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-reserve" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Reserve a Table</button>
+  <button class="hamburger" onclick="toggleNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="toggleNav()">✕</button>
+  <a href="#about" onclick="toggleNav()">About</a>
+  <a href="#experiences" onclick="toggleNav()">Experiences</a>
+  <a href="#menu" onclick="toggleNav()">Menu</a>
+  <a href="#events" onclick="toggleNav()">Events</a>
+  <a href="#gallery" onclick="toggleNav()">Gallery</a>
+  <a href="#reviews" onclick="toggleNav()">Reviews</a>
+  <a href="#reservation" onclick="toggleNav()">Reserve</a>
+  <a href="#contact" onclick="toggleNav()">Contact</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-noise"></div>
+
+  <div class="hero-content">
+    <span class="hero-tagline">Biratnagar, Nepal &nbsp;·&nbsp; Fine Dining &nbsp;·&nbsp; Live Music &nbsp;·&nbsp; Celebrations</span>
+
+    <div class="hero-title-wrap">
+      <h1 class="hero-title">
+        Trishna
+        <span class="italic-line">— The Craving Tales</span>
+      </h1>
+    </div>
+
+    <div class="hero-subtitle-ornament">
+      <div class="hero-ornament-line"></div>
+      <span class="hero-sub-text">Where Cravings Become Memories</span>
+      <div class="hero-ornament-line right"></div>
+    </div>
+
+    <p class="hero-desc">Biratnagar's most beloved dining destination — extraordinary food, live music, and an atmosphere you'll want to return to again and again.</p>
+
+    <div class="hero-ctas">
+      <a href="#reservation" class="btn-gold">Reserve Your Table</a>
+      <a href="#menu" class="btn-ghost">Explore the Menu</a>
+    </div>
+
+    <div class="hero-social">
+      <span class="hero-social-label">Follow us</span>
+      <a class="hero-social-icon" href="https://www.facebook.com/trishnabrt/" target="_blank" rel="noopener" title="Facebook">f</a>
+      <a class="hero-social-icon" href="https://www.instagram.com/trishna_thecravingtales/" target="_blank" rel="noopener" title="Instagram">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a class="hero-social-icon" href="https://www.tiktok.com/@trishnathecravingtales" target="_blank" rel="noopener" title="TikTok">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V9.05a8.16 8.16 0 0 0 4.77 1.52V7.14a4.85 4.85 0 0 1-1-.45z"/></svg>
+      </a>
+      
+      <a class="hero-social-icon" href="https://wa.me/9779819384639" target="_blank" rel="noopener" title="WhatsApp">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.4-.1-.5L9 8c-.2-.5-.5-1.2-.8-1.3-.2-.1-.4-.1-.7-.1H7c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.2.2 2 3.1 4.8 4.3.7.3 1.2.4 1.6.5.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.1-.3-.2-.6-.3zm-5.5 7.6h-.1c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.6.9 1-3.5-.2-.4A10 10 0 0 1 2 12 10 10 0 0 1 12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10zm8.4-18.4A11.8 11.8 0 0 0 12 0 11.8 11.8 0 0 0 .2 17.8L0 24l6.4-.2A11.8 11.8 0 0 0 12 24a11.8 11.8 0 0 0 11.8-11.8c0-3.2-1.2-6.1-3.4-8.4l.1-.2z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-badges">
+    <div class="hero-badge-item">
+      <div class="hero-badge-num">4.1★</div>
+      <div class="hero-badge-lbl">Google Rating</div>
+    </div>
+    <div style="margin-top:8px" class="hero-badge-item">
+      <div class="hero-badge-num">333+</div>
+      <div class="hero-badge-lbl">Happy Guests</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-band">
+  <div class="marquee-track">
+    <span>Fine Dining</span><span class="marquee-dot">◆</span>
+    <span>Live Music Nights</span><span class="marquee-dot">◆</span>
+    <span>Craft Cocktails</span><span class="marquee-dot">◆</span>
+    <span>Private Celebrations</span><span class="marquee-dot">◆</span>
+    <span>Nepalese Cuisine</span><span class="marquee-dot">◆</span>
+    <span>DJ Evenings</span><span class="marquee-dot">◆</span>
+    <span>Family Gatherings</span><span class="marquee-dot">◆</span>
+    <span>Date Nights</span><span class="marquee-dot">◆</span>
+    <span>Corporate Events</span><span class="marquee-dot">◆</span>
+    <span>Fine Dining</span><span class="marquee-dot">◆</span>
+    <span>Live Music Nights</span><span class="marquee-dot">◆</span>
+    <span>Craft Cocktails</span><span class="marquee-dot">◆</span>
+    <span>Private Celebrations</span><span class="marquee-dot">◆</span>
+    <span>Nepalese Cuisine</span><span class="marquee-dot">◆</span>
+    <span>DJ Evenings</span><span class="marquee-dot">◆</span>
+    <span>Family Gatherings</span><span class="marquee-dot">◆</span>
+    <span>Date Nights</span><span class="marquee-dot">◆</span>
+    <span>Corporate Events</span><span class="marquee-dot">◆</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-wrap">
+      <div class="about-visual rv">
+        <div class="about-imgs">
+          <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=700&q=85" alt="Trishna Interior" loading="lazy">
+          </div>
+          <div class="about-img">
+            <img src="assets/story/screenshot-2026-06-10-161232.png" alt="Trishna Bar & Cocktails" loading="lazy">
+          </div>
+          <div class="about-img">
+            <img src="assets/story/715436119_1028671629686493_4915399175945503201_n.jpg" alt="Celebrations at Trishna" loading="lazy">
+          </div>
+        </div>
+        <div class="about-gold-seal">
+          <div class="num">4.1</div>
+          <div class="lbl">Rated</div>
+        </div>
+      </div>
+      <div class="about-copy rv d2">
+        <span class="eyebrow">Our Story</span>
+        <h2 class="section-title">More Than a<br><em>Restaurant</em></h2>
+        <div class="gold-rule left"></div>
+        <p>Trishna – The Craving Tales was born from one belief: that dining should nourish not just the body, but the soul. In the heart of Biratnagar, we've built a destination unlike any other.</p>
+        <p>From quiet date nights to electric DJ evenings, from family feasts to corporate gatherings — every visit to Trishna becomes a story worth retelling. With over 333 glowing Google reviews, we remain Biratnagar's most beloved social destination.</p>
+        <div class="about-pillars">
+          <div class="pillar"><div class="pillar-dot"></div><span>Premium Dining</span></div>
+          <div class="pillar"><div class="pillar-dot"></div><span>Live Music Nights</span></div>
+          <div class="pillar"><div class="pillar-dot"></div><span>Craft Cocktails</span></div>
+          <div class="pillar"><div class="pillar-dot"></div><span>Private Events</span></div>
+          <div class="pillar"><div class="pillar-dot"></div><span>Family Friendly</span></div>
+          <div class="pillar"><div class="pillar-dot"></div><span>DJ Evenings</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section id="experiences">
+  <div class="container">
+    <div class="section-head rv">
+      <span class="eyebrow">What We Offer</span>
+      <h2 class="section-title">Signature<br><em>Experiences</em></h2>
+      <div class="gold-rule"></div>
+      <p class="section-body">Every evening at Trishna is crafted to exceed expectation. Come for the food, stay for the atmosphere, return for the memories.</p>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card rv">
+        <div class="exp-num">01</div>
+        <img class="exp-card-img" src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=700&q=80" alt="Live Music" loading="lazy">
+        <h3>Live Music &amp; DJ Nights</h3>
+        <p>Soul-stirring acoustic sets and electrifying DJ performances fill our air every weekend. Biratnagar's best night out starts here.</p>
+        <span class="exp-tag">Every Friday &amp; Saturday</span>
+      </div>
+      <div class="exp-card rv d1">
+        <div class="exp-num">02</div>
+        <img class="exp-card-img" src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=700&q=80" alt="Fine Dining" loading="lazy">
+        <h3>Fine Dining Experience</h3>
+        <p>An expansive menu weaving international cuisine with authentic Nepalese flavors. Every dish is a craving answered, beautifully plated.</p>
+        <span class="exp-tag">Open Daily · Till 11:30 PM</span>
+      </div>
+      <div class="exp-card rv d2">
+        <div class="exp-num">03</div>
+        <img class="exp-card-img" src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=700&q=80" alt="Cocktails" loading="lazy">
+        <h3>Craft Cocktails &amp; Bar</h3>
+        <p>Our bartenders blend classic techniques with local flair. Raise a glass to the most beautiful night of your week.</p>
+        <span class="exp-tag">Premium Spirits &amp; Mocktails</span>
+      </div>
+      <div class="exp-card rv d1">
+        <div class="exp-num">04</div>
+        <img class="exp-card-img" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=700&q=80" alt="Celebrations" loading="lazy">
+        <h3>Private Celebrations</h3>
+        <p>Birthdays, anniversaries, corporate gatherings — our team transforms every celebration into something truly spectacular.</p>
+        <span class="exp-tag">Custom Packages Available</span>
+      </div>
+      <div class="exp-card rv d2">
+        <div class="exp-num">05</div>
+        <img class="exp-card-img" src="https://images.unsplash.com/photo-1484659619207-9165d119dafe?w=700&q=80" alt="Family Dining" loading="lazy">
+        <h3>Family Gatherings</h3>
+        <p>A warm, welcoming space where every generation finds something to love. From kids' favourites to elaborate Nepalese platters.</p>
+        <span class="exp-tag">Family Friendly</span>
+      </div>
+      <div class="exp-card rv d3">
+        <div class="exp-num">06</div>
+        <img class="exp-card-img" src="https://images.unsplash.com/photo-1571204829887-3b8d69e4094d?w=700&q=80" alt="Nightlife Lounge" loading="lazy">
+        <h3>Nightlife &amp; Lounge</h3>
+        <p>As evening deepens, Trishna becomes Biratnagar's most vibrant social destination. Great drinks, great company, unforgettable nights.</p>
+        <span class="exp-tag">Open Late · Nightly</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <div class="section-head rv">
+      <span class="eyebrow">Culinary Journey</span>
+      <h2 class="section-title">The <em>Menu</em></h2>
+      <div class="gold-rule"></div>
+      <p class="section-body">From the streets of Kathmandu to the kitchens of the world — every dish at Trishna is a story told through flavor.</p>
+    </div>
+    <div class="menu-filter-row" id="menuFilters">
+      <button class="mf-btn active" data-filter="all">All Dishes</button>
+      <button class="mf-btn" data-filter="starters">Starters</button>
+      <button class="mf-btn" data-filter="wings">Wings</button>
+      <button class="mf-btn" data-filter="pizza">Pizza</button>
+      <button class="mf-btn" data-filter="nepali">Nepalese</button>
+      <button class="mf-btn" data-filter="momo">Mo:Mo</button>
+      <button class="mf-btn" data-filter="pasta">Pasta</button>
+      <button class="mf-btn" data-filter="soups">Soups</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- FOOD STORY -->
+<section id="foodstory">
+  <div class="fs-grid">
+    <div class="fs-image">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&q=85" alt="Trishna Food Story" loading="lazy">
+    </div>
+    <div class="fs-copy">
+      <span class="eyebrow">Our Philosophy</span>
+      <h2>Food is <em>Love</em><br>Made Visible</h2>
+      <p>Every ingredient we choose, every dish we craft, every table we set — it all comes from the same place: a deep, sincere love for hospitality.</p>
+      <p>Our kitchen celebrates the flavors of Nepal while embracing the world's culinary traditions. From slow-braised Mutton Pakku to wood-fired pizza, from silky Carbonara to fiery Akabare Wings — the menu at Trishna is a journey without a passport.</p>
+      <div class="fs-stats">
+        <div class="fs-stat"><div class="num">80+</div><div class="lbl">Menu Items</div></div>
+        <div class="fs-stat"><div class="num">7+</div><div class="lbl">Cuisines</div></div>
+        <div class="fs-stat"><div class="num">Daily</div><div class="lbl">Fresh Prep</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="container">
+    <div class="section-head rv">
+      <span class="eyebrow">This Week at Trishna</span>
+      <h2 class="section-title">Events &amp; <em>Live Music</em></h2>
+      <div class="gold-rule"></div>
+      <p class="section-body">The stage is always set. Join us for weekly performances, themed evenings, and special celebrations that light up Biratnagar's nights.</p>
+    </div>
+    <div class="events-layout">
+      <div class="event-card rv">
+        <div class="event-date"><div class="day">13</div><div class="month">June</div></div>
+        <div class="event-body">
+          <h3>Live Acoustic Night</h3>
+          <p>An intimate evening of soulful acoustic performances. Let the music wash over you as you savour our signature cocktails and finest bites.</p>
+          <div class="event-chips"><span class="chip">7:00 PM Onwards</span><span class="chip">Live Band</span><span class="chip">Cocktail Special</span></div>
+        </div>
+      </div>
+      <div class="event-card rv d1">
+        <div class="event-date"><div class="day">14</div><div class="month">June</div></div>
+        <div class="event-body">
+          <h3>DJ Night — The Groove</h3>
+          <p>Biratnagar's favourite night out. Non-stop beats, premium drinks, and an electric atmosphere that you'll talk about all week.</p>
+          <div class="event-chips"><span class="chip">9:00 PM Onwards</span><span class="chip">DJ Set</span><span class="chip">High Energy</span></div>
+        </div>
+      </div>
+      <div class="event-card rv d2">
+        <div class="event-date"><div class="day">15</div><div class="month">June</div></div>
+        <div class="event-body">
+          <h3>Family Sunday Feast</h3>
+          <p>Sundays are for family. Enjoy our extended family menu with Sunday specials — traditional Nepalese spreads, festive dishes, and warm hospitality.</p>
+          <div class="event-chips"><span class="chip">12:00 PM – 10 PM</span><span class="chip">Family Special</span><span class="chip">Festive Menu</span></div>
+        </div>
+      </div>
+      <div class="event-card rv d3">
+        <div class="event-date"><div class="day">18</div><div class="month">June</div></div>
+        <div class="event-body">
+          <h3>Candlelit Date Night</h3>
+          <p>An evening crafted for two. Candlelit atmosphere, curated couples set menu, and our most romantic corner reserved just for you.</p>
+          <div class="event-chips"><span class="chip">6:30 PM Onwards</span><span class="chip">Candlelit</span><span class="chip">Couples</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:3rem">
+      <a href="#reservation" class="btn-gold">Book for an Event</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-head rv">
+      <span class="eyebrow">The Atmosphere</span>
+      <h2 class="section-title">Life at <em>Trishna</em></h2>
+      <div class="gold-rule"></div>
+      <p class="section-body">Every corner of Trishna is a moment worth photographing. Step inside and discover why we're Biratnagar's most celebrated social destination.</p>
+    </div>
+    <div class="gallery-mosaic" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div class="section-head rv">
+      <span class="eyebrow">Guest Stories</span>
+      <h2 class="section-title">What Our Guests<br><em>Say</em></h2>
+      <div class="gold-rule"></div>
+    </div>
+    <div class="rating-showcase rv">
+      <div class="rating-big">
+        <div class="num">4.1</div>
+        <div class="stars">★★★★☆</div>
+        <div class="count">333+ Google Reviews</div>
+      </div>
+      <div class="rating-divider"></div>
+      <div class="rating-breakdown" id="ratingBreakdown"></div>
+    </div>
+    <div class="reviews-ribbon">
+      <div class="reviews-scroll" id="reviewsTrack"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section id="reservation">
+  <div class="container">
+    <div class="res-wrap">
+      <div class="res-left rv">
+        <span class="eyebrow">Make a Booking</span>
+        <h2 class="section-title">Reserve Your<br><em>Experience</em></h2>
+        <div class="gold-rule left"></div>
+        <p>Whether it's a quiet dinner for two, a birthday bash with friends, or a full corporate gathering — Trishna is ready to make every occasion extraordinary. Call us, or fill out the form and we'll confirm within hours.</p>
+        <div class="res-contacts">
+          <div class="res-ci">
+            <div class="res-ci-icon">📞</div>
+            <div><div class="res-ci-label">Phone &amp; WhatsApp</div><div class="res-ci-val">+977 9819384639</div></div>
+          </div>
+          <div class="res-ci">
+            <div class="res-ci-icon">🕐</div>
+            <div><div class="res-ci-label">Opening Hours</div><div class="res-ci-val">Daily · Until 11:30 PM</div></div>
+          </div>
+          <div class="res-ci">
+            <div class="res-ci-icon">📍</div>
+            <div><div class="res-ci-label">Location</div><div class="res-ci-val">Airport Road Area, Biratnagar, Nepal</div></div>
+          </div>
+        </div>
+        <!-- Social links below CTA -->
+        <div style="margin-top:3rem">
+          <div style="font-size:0.62rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem">Follow &amp; Stay Connected</div>
+          <div style="display:flex;gap:0.7rem;flex-wrap:wrap">
+            <a class="soc-btn" href="https://facebook.com" target="_blank" rel="noopener" title="Facebook" style="border:1px solid var(--glass-border);width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:0.8rem;font-weight:700;transition:all 0.3s">f</a>
+            <a class="soc-btn" href="https://instagram.com" target="_blank" rel="noopener" title="Instagram" style="border:1px solid var(--glass-border);width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:0.8rem;transition:all 0.3s">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a class="soc-btn" href="https://tiktok.com" target="_blank" rel="noopener" title="TikTok" style="border:1px solid var(--glass-border);width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all 0.3s">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V9.05a8.16 8.16 0 0 0 4.77 1.52V7.14a4.85 4.85 0 0 1-1-.45z"/></svg>
+            </a>
+           
+            <a class="soc-btn" href="https://wa.me/9779819384639" target="_blank" rel="noopener" title="WhatsApp" style="border:1px solid var(--glass-border);width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all 0.3s">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.4-.1-.5L9 8c-.2-.5-.5-1.2-.8-1.3-.2-.1-.4-.1-.7-.1H7c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.2.2 2 3.1 4.8 4.3.7.3 1.2.4 1.6.5.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.1-.3-.2-.6-.3zm-5.5 7.6h-.1c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.6.9 1-3.5-.2-.4A10 10 0 0 1 2 12 10 10 0 0 1 12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10zm8.4-18.4A11.8 11.8 0 0 0 12 0 11.8 11.8 0 0 0 .2 17.8L0 24l6.4-.2A11.8 11.8 0 0 0 12 24a11.8 11.8 0 0 0 11.8-11.8c0-3.2-1.2-6.1-3.4-8.4l.1-.2z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="res-form-box rv d2">
+        <h3>Book Your Table</h3>
+        <p>We'll confirm your reservation within 2 hours.</p>
+        <div class="res-tabs">
+          <button class="res-tab active" onclick="setTab(this)">Table Dining</button>
+          <button class="res-tab" onclick="setTab(this)">Private Event</button>
+          <button class="res-tab" onclick="setTab(this)">Birthday</button>
+        </div>
+        <form onsubmit="submitRes(event)">
+          <div class="f-row">
+            <div class="f-grp"><label>Full Name</label><input type="text" placeholder="Your name" required></div>
+            <div class="f-grp"><label>Phone Number</label><input type="tel" placeholder="+977 XXXXXXXXXX" required></div>
+          </div>
+          <div class="f-row">
+            <div class="f-grp"><label>Preferred Date</label><input type="date" id="resDate" required></div>
+            <div class="f-grp"><label>Preferred Time</label>
+              <select required>
+                <option value="">Select time</option>
+                <option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option>
+                <option>4:00 PM</option><option>5:00 PM</option><option>6:00 PM</option>
+                <option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option><option>10:00 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="f-row">
+            <div class="f-grp"><label>Party Size</label>
+              <select>
+                <option>1 – 2 Guests</option><option>3 – 4 Guests</option>
+                <option>5 – 8 Guests</option><option>9 – 15 Guests</option><option>16+ (Private)</option>
+              </select>
+            </div>
+            <div class="f-grp"><label>Occasion</label>
+              <select>
+                <option>Regular Dining</option><option>Birthday Celebration</option>
+                <option>Date Night</option><option>Anniversary</option>
+                <option>Corporate Event</option><option>Family Gathering</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="f-grp"><label>Special Requests</label><textarea placeholder="Any special arrangements, dietary requirements, or notes…"></textarea></div>
+          <button type="submit" class="f-submit">Confirm Reservation →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrap">
+      <div class="rv">
+        <h2 class="contact-info" style="font-family:'Cormorant Garant',serif;font-size:2.4rem;font-weight:400;color:var(--white);margin-bottom:1.4rem">Find <em style="font-style:italic;color:var(--gold-pale)">Us</em></h2>
+        <div class="gold-rule" style="margin:0 0 2rem"></div>
+        <div class="contact-items">
+          <div class="ci"><span class="ci-icon">📍</span><div><div class="ci-label">Address</div><div class="ci-val">F7MF+XPM, Airport Road Area<br>Biratnagar 56613, Nepal</div></div></div>
+          <div class="ci"><span class="ci-icon">📞</span><div><div class="ci-label">Phone &amp; WhatsApp</div><div class="ci-val">+977 9819384639</div></div></div>
+          <div class="ci"><span class="ci-icon">🕐</span><div><div class="ci-label">Opening Hours</div><div class="ci-val">Open Daily · Closes 11:30 PM</div></div></div>
+          <div class="ci"><span class="ci-icon">⭐</span><div><div class="ci-label">Google Rating</div><div class="ci-val">4.1 ★ · 333+ Reviews</div></div></div>
+        </div>
+        <div class="socials">
+          <a class="soc-btn" href="https://facebook.com" target="_blank" title="Facebook">f</a>
+          <a class="soc-btn" href="https://instagram.com" target="_blank" title="Instagram">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a class="soc-btn" href="https://tiktok.com" target="_blank" title="TikTok">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V9.05a8.16 8.16 0 0 0 4.77 1.52V7.14a4.85 4.85 0 0 1-1-.45z"/></svg>
+          </a>
+         
+          <a class="soc-btn" href="https://wa.me/9779819384639" target="_blank" title="WhatsApp">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.4-.1-.5L9 8c-.2-.5-.5-1.2-.8-1.3-.2-.1-.4-.1-.7-.1H7c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.2.2 2 3.1 4.8 4.3.7.3 1.2.4 1.6.5.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.1-.3-.2-.6-.3zm-5.5 7.6h-.1c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.6.9 1-3.5-.2-.4A10 10 0 0 1 2 12 10 10 0 0 1 12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10zm8.4-18.4A11.8 11.8 0 0 0 12 0 11.8 11.8 0 0 0 .2 17.8L0 24l6.4-.2A11.8 11.8 0 0 0 12 24a11.8 11.8 0 0 0 11.8-11.8c0-3.2-1.2-6.1-3.4-8.4l.1-.2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="map-box rv d2">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d56895!2d87.2718!3d26.4525!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ef742a625bc065%3A0x57a6effd7ef16a95!2sBiratnagar%2C%20Nepal!5e0!3m2!1sen!2snp!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Trishna Location"></iframe>
+        <div class="map-tag">
+          <div class="name">Trishna – The Craving Tales</div>
+          <div class="addr">Airport Road, Biratnagar 56613</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <span class="logo">Trishna <span>✦</span></span>
+        <div class="sub">The Craving Tales</div>
+        <p>Biratnagar's premier dining destination — where extraordinary food meets unforgettable atmosphere, every single evening.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Discover</h4>
+        <ul>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#experiences">Experiences</a></li>
+          <li><a href="#menu">The Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Visit</h4>
+        <ul>
+          <li><a href="#reservation">Table Reservation</a></li>
+          <li><a href="#events">Events Calendar</a></li>
+          <li><a href="#reservation">Private Dining</a></li>
+          <li><a href="#contact">Location &amp; Hours</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="tel:+9779819384639">+977 9819384639</a></li>
+          <li><a href="https://wa.me/9779819384639" target="_blank">WhatsApp Us</a></li>
+          <li><a href="https://facebook.com" target="_blank">Facebook</a></li>
+          <li><a href="https://instagram.com" target="_blank">Instagram</a></li>
+          <li><a href="https://tiktok.com" target="_blank">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Trishna – The Craving Tales. All rights reserved.</span>
+      <span>Airport Road, Biratnagar, Nepal</span>
+    </div>
+  </div>
+</footer>
+
+<button class="float-btn" id="floatBtn" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Reserve a Table</button>
+<div class="toast" id="toast">✓ Reservation submitted! We'll confirm within 2 hours.</div>
+<div class="lb" id="lb" onclick="closeLb()"><div class="lb-inner" onclick="event.stopPropagation()"><button class="lb-close" onclick="closeLb()">✕</button><img id="lbImg" src="" alt="" style="display:none"><video id="lbVid" controls style="display:none"></video></div></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────
+const MENU = [
+  // STARTERS
+  {name:'Chicken Lollipop',cat:'starters',desc:'Tender drumettes in our signature spice blend, fried to golden perfection.',price:'Rs. 320',badge:'Popular',img:'https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=500&q=80'},
+  {name:'Chicken 65',cat:'starters',desc:'South Indian-style crispy chicken, bold spices, curry leaves, lime.',price:'Rs. 280',badge:'',img:'https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=500&q=80'},
+  {name:'Fish & Chips',cat:'starters',desc:'Golden beer-battered fish, hand-cut fries, house tartare sauce.',price:'Rs. 380',badge:'Chef\'s Pick',img:'https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=500&q=80'},
+  {name:'Chilli Garlic Prawn',cat:'starters',desc:'Wok-tossed prawns in fiery chilli garlic sauce, spring onion finish.',price:'Rs. 520',badge:'Premium',img:'https://images.unsplash.com/photo-1565680018093-ebb6b9ab5460?w=500&q=80'},
+  {name:'Mala Chicken',cat:'starters',desc:'Sichuan mala spice, aromatic dry-fry, bold and unforgettable.',price:'Rs. 300',badge:'',img:'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=500&q=80'},
+  {name:'Turkish Chicken',cat:'starters',desc:'Yoghurt-marinated, char-grilled with aromatic Middle Eastern spices.',price:'Rs. 340',badge:'',img:'https://images.unsplash.com/photo-1432139509613-5c4255815697?w=500&q=80'},
+  // WINGS
+  {name:'Buffalo Wings',cat:'wings',desc:'Classic buffalo sauce, blue cheese dip, crispy celery on the side.',price:'Rs. 360',badge:'Popular',img:'https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=500&q=80'},
+  {name:'Korean Wings',cat:'wings',desc:'Sweet gochujang glaze, toasted sesame, sliced scallions.',price:'Rs. 380',badge:'Fan Fav',img:'https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=500&q=80'},
+  {name:'Peri Peri Wings',cat:'wings',desc:'Fiery Portuguese-style peri peri sauce with lime zest finish.',price:'Rs. 360',badge:'',img:'https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=500&q=80'},
+  {name:'Garlic Parmesan',cat:'wings',desc:'Buttery garlic parmesan glaze, fresh herbs, lemon squeeze.',price:'Rs. 370',badge:'Chef\'s Pick',img:'https://images.unsplash.com/photo-1519984388953-d2406bc725e1?w=500&q=80'},
+  {name:'Tandoori Wings',cat:'wings',desc:'Clay oven-inspired marinade, smoky char, yoghurt mint dip.',price:'Rs. 350',badge:'',img:'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=500&q=80'},
+  {name:'Akabare Wings',cat:'wings',desc:'Nepal\'s prized akabare pepper — fiery, fragrant, unforgettable.',price:'Rs. 360',badge:'Signature',img:'https://images.unsplash.com/photo-1606728035253-49e8a23146de?w=500&q=80'},
+  // PIZZA
+  {name:'Trishna Prime Pizza',cat:'pizza',desc:'Our signature masterpiece — chef\'s secret blend of premium toppings.',price:'Rs. 680',badge:'Signature',img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&q=80'},
+  {name:'Meat Lovers Pizza',cat:'pizza',desc:'Pepperoni, chicken, salami, bacon — the ultimate indulgence.',price:'Rs. 720',badge:'Popular',img:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=500&q=80'},
+  {name:'Chicken Pepperoni',cat:'pizza',desc:'Grilled chicken, classic pepperoni, mozzarella, tomato base.',price:'Rs. 620',badge:'',img:'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=500&q=80'},
+  {name:'BBQ Hawaiian',cat:'pizza',desc:'Smoky BBQ sauce, chicken, pineapple, caramelized onions.',price:'Rs. 580',badge:'',img:'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=500&q=80'},
+  {name:'Paneer Tikka Pizza',cat:'pizza',desc:'Spiced paneer, bell peppers, green chutney base — desi fusion.',price:'Rs. 560',badge:'Veg',img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500&q=80'},
+  {name:'Mexican Pizza',cat:'pizza',desc:'Jalapeños, black beans, corn, sour cream, cheddar.',price:'Rs. 580',badge:'',img:'https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=500&q=80'},
+  // NEPALI
+  {name:'Sekuwa Platter',cat:'nepali',desc:'Marinated flame-grilled meat — Nepali BBQ at its finest.',price:'Rs. 480',badge:'Must Try',img:'https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80'},
+  {name:'Mutton Pakku',cat:'nepali',desc:'Slow-braised mutton in traditional Newari spices. Rich, deep, soulful.',price:'Rs. 560',badge:'Chef\'s Pick',img:'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=500&q=80'},
+  {name:'Chhoila',cat:'nepali',desc:'Charred spiced meat with mustard oil — Newari tradition in every bite.',price:'Rs. 420',badge:'Traditional',img:'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=500&q=80'},
+  {name:'Rahu Fish Poleko',cat:'nepali',desc:'Freshwater fish, local herbs, grilled over open flame.',price:'Rs. 520',badge:'',img:'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80'},
+  // MOMO
+  {name:'Jhol Mo:Mo',cat:'momo',desc:'Steamed dumplings drowned in fiery, sesame-forward jhol sauce.',price:'Rs. 220',badge:'Popular',img:'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=500&q=80'},
+  {name:'Tandoori Mo:Mo',cat:'momo',desc:'Clay oven-kissed dumplings with a smoky, charred exterior.',price:'Rs. 260',badge:'Signature',img:'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d6?w=500&q=80'},
+  {name:'Afgan Mo:Mo',cat:'momo',desc:'Unique lamb filling with Middle Eastern spice accents.',price:'Rs. 280',badge:'Unique',img:'https://images.unsplash.com/photo-1563245372-f21724e3856d?w=500&q=80'},
+  {name:'Kothey Mo:Mo',cat:'momo',desc:'Pan-fried on one side, steamed on the other — crisp meets tender.',price:'Rs. 220',badge:'',img:'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=500&q=80'},
+  // PASTA
+  {name:'Carbonara',cat:'pasta',desc:'Pancetta, silky egg yolk, pecorino — Roman tradition, flawlessly done.',price:'Rs. 380',badge:'Chef\'s Pick',img:'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=500&q=80'},
+  {name:'Arrabiata',cat:'pasta',desc:'Spicy San Marzano tomato sauce, garlic, fresh basil.',price:'Rs. 320',badge:'',img:'https://images.unsplash.com/photo-1598866594230-a7c12756260f?w=500&q=80'},
+  // SOUPS
+  {name:'Seafood Special Bowl',cat:'soups',desc:'Luxuriant blend of fresh seafood, aromatic broth, chilli finish.',price:'Rs. 380',badge:'Premium',img:'https://images.unsplash.com/photo-1547592180-85f173990554?w=500&q=80'},
+  {name:'Manchow Soup',cat:'soups',desc:'Indo-Chinese classic — crunchy noodles, bold broth, vegetables.',price:'Rs. 220',badge:'Popular',img:'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=500&q=80'},
+];
+
+const REVIEWS = [
+  {name:'Sanjay Rai',init:'SR',rating:5,date:'2 weeks ago',text:'One of the best dining experiences in Biratnagar. The atmosphere is stunning, the food incredible, and the live music made it extra special. The momo and sekuwa are an absolute must.'},
+  {name:'Priya Sharma',init:'PS',rating:5,date:'1 month ago',text:'Celebrated my birthday here and the staff went above and beyond. The decoration was beautiful, the cake delicious, and everyone had the best time. Highly recommend for celebrations!'},
+  {name:'Bikram Thapa',init:'BT',rating:4,date:'3 weeks ago',text:'Great ambience and excellent cocktails. The Buffalo Wings are addictive — best I\'ve had anywhere. The Saturday DJ night was electric. Definitely coming back next weekend.'},
+  {name:'Anita Devi',init:'AD',rating:5,date:'1 month ago',text:'Brought the whole family for a Sunday dinner. Kids loved it, adults even more. Huge menu, everything tasted fresh. The Trishna Prime Pizza was outstanding.'},
+  {name:'Rahul Garg',init:'RG',rating:4,date:'2 months ago',text:'The interior is absolutely gorgeous — so Instagram-worthy. The live acoustic set on Friday created such a beautiful mood. Food was wonderful too. A truly premium experience.'},
+  {name:'Maya Limbu',init:'ML',rating:5,date:'3 weeks ago',text:'First visit and I was blown away. Korean Wings and Jhol Mo:Mo are divine. Service was attentive and warm throughout. Trishna is genuinely Biratnagar\'s best restaurant.'},
+  {name:'Dipesh Karki',init:'DK',rating:5,date:'1 month ago',text:'Perfect date night spot. Candlelight, the music, the cocktails — everything was romantic and sophisticated. My partner and I had the most wonderful evening. Thank you!'},
+  {name:'Sunita Gurung',init:'SG',rating:4,date:'6 weeks ago',text:'Lovely place with great food and even better vibes. The Mutton Pakku was exceptional — I could taste the care in every bite. Staff were incredibly helpful and friendly throughout.'},
+  {name:'Arun Shrestha',init:'AS',rating:5,date:'2 months ago',text:'I\'ve been to many restaurants across Nepal. Trishna is genuinely top-tier. Consistent quality, unmatched ambience in Biratnagar, and they just keep getting better. Love this place!'},
+];
+
+const VID_URL1='assets/trishna-vibes.mp4';
+const VID_URL2='assets/videoplayback.mp4';
+const GALLERY = [
+  {type:'img',url:'assets/unnamed-2.jpg',label:'Dining Hall'},
+  {type:'img',url:'assets/unnamed-1.jpg',label:'Live Music'},
+  {type:'img',url:'assets/unnamed.jpg',label:'The Entrance'},
+  {type:'img',url:'assets/unnamed-5.jpg',label:'The Bar'},
+  {type:'img',url:'assets/download.jpeg',label:'Nightlife Lounge'},
+  {type:'img',url:'assets/unnamed-3.jpg',label:'Neon Vibes'},
+  {type:'img',url:'assets/unnamed-4.jpg',label:'Cerveza Bar'},
+  {type:'img',url:'assets/unnamed-6.jpg',label:'Upper Deck'},
+  {type:'vid',url:VID_URL1,label:'Trishna Vibes'},
+  {type:'vid',url:VID_URL2,label:'Live at Trishna'},
+];
+
+// ── RENDER MENU ──────────────────────────────────────────────────────────
+function renderMenu(filter='all'){
+  const items = filter==='all' ? MENU : MENU.filter(i=>i.cat===filter);
+  document.getElementById('menuGrid').innerHTML = items.map(i=>`
+    <div class="menu-card">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-photo" src="${i.img}" alt="${i.name}" loading="lazy">
+        ${i.badge ? `<div class="menu-badge${i.badge==='Signature'?' sig':''}">${i.badge}</div>` : ''}
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">${i.name}</div>
+        <div class="menu-card-desc">${i.desc}</div>
+        <div class="menu-card-foot">
+          <div class="menu-price">${i.price}</div>
+          <div class="menu-cat-tag">${i.cat}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+renderMenu();
+
+document.getElementById('menuFilters').addEventListener('click',e=>{
+  const btn=e.target.closest('.mf-btn'); if(!btn) return;
+  document.querySelectorAll('.mf-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu(btn.dataset.filter);
+});
+
+// ── RENDER GALLERY ───────────────────────────────────────────────────────
+document.getElementById('galleryGrid').innerHTML = GALLERY.map((g,i)=>{
+  if(g.type==='vid'){
+    return `<div class="gm-item" onclick="openLb('${g.url}','vid')" onmouseenter="playVid(this)" onmouseleave="pauseVid(this)">
+      <video src="${g.url}" muted loop playsinline preload="metadata"></video>
+      <div class="gm-play-icon"></div>
+      <div class="gm-overlay"><span>▶ ${g.label}</span></div>
+    </div>`;
+  }
+  return `<div class="gm-item" onclick="openLb('${g.url}','img')">
+    <img src="${g.url}" alt="${g.label}" loading="lazy">
+    <div class="gm-overlay"><span>${g.label}</span></div>
+  </div>`;
+}).join('');
+
+// ── RATING BREAKDOWN ─────────────────────────────────────────────────────
+const breakdown = [{stars:5,pct:72},{stars:4,pct:16},{stars:3,pct:7},{stars:2,pct:3},{stars:1,pct:2}];
+document.getElementById('ratingBreakdown').innerHTML = breakdown.map(b=>`
+  <div class="rb-row">
+    <span class="rb-star">${b.stars}★</span>
+    <div class="rb-bar"><div class="rb-fill" style="width:0" data-w="${b.pct}"></div></div>
+    <span class="rb-pct">${b.pct}%</span>
+  </div>
+`).join('');
+
+// ── RENDER REVIEWS ───────────────────────────────────────────────────────
+const allRevs = [...REVIEWS,...REVIEWS];
+document.getElementById('reviewsTrack').innerHTML = allRevs.map(r=>`
+  <div class="review-tile">
+    <div class="rt-header">
+      <div class="rt-avatar">${r.init}</div>
+      <div><div class="rt-name">${r.name}</div><div class="rt-date">${r.date}</div></div>
+    </div>
+    <div class="rt-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+    <div class="rt-text">"${r.text}"</div>
+  </div>
+`).join('');
+
+// ── LIGHTBOX ─────────────────────────────────────────────────────────────
+function openLb(src,type){
+  const lb=document.getElementById('lb');
+  const img=document.getElementById('lbImg');
+  const vid=document.getElementById('lbVid');
+  if(type==='vid'){
+    img.style.display='none'; img.src='';
+    vid.style.display='block'; vid.src=src; vid.play();
+  } else {
+    vid.style.display='none'; vid.pause(); vid.src='';
+    img.style.display='block'; img.src=src;
+  }
+  lb.classList.add('open'); document.body.style.overflow='hidden';
+}
+function closeLb(){
+  const vid=document.getElementById('lbVid'); vid.pause(); vid.src='';
+  document.getElementById('lbImg').src='';
+  document.getElementById('lb').classList.remove('open'); document.body.style.overflow='';
+}
+// ── VIDEO HOVER ──────────────────────────────────────────────────────────
+function playVid(el){const v=el.querySelector('video');const p=el.querySelector('.gm-play-icon');if(v)v.play();if(p)p.style.opacity='0';}
+function pauseVid(el){const v=el.querySelector('video');const p=el.querySelector('.gm-play-icon');if(v){v.pause();v.currentTime=0;}if(p)p.style.opacity='1';}
+
+// ── NAV SCROLL ───────────────────────────────────────────────────────────
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',scrollY>70);
+  document.getElementById('floatBtn').classList.toggle('show',scrollY>400);
+},{passive:true});
+
+// ── PARALLAX ─────────────────────────────────────────────────────────────
+window.addEventListener('scroll',()=>{
+  if(scrollY<innerHeight){
+    document.querySelector('.hero-bg').style.transform=`scale(1.08) translateY(${scrollY*0.28}px)`;
+  }
+},{passive:true});
+
+// ── MOBILE NAV ───────────────────────────────────────────────────────────
+function toggleNav(){
+  const mn=document.getElementById('mobileNav');
+  mn.classList.toggle('open');
+  document.body.style.overflow=mn.classList.contains('open')?'hidden':'';
+}
+
+// ── FORM TABS ────────────────────────────────────────────────────────────
+function setTab(btn){
+  document.querySelectorAll('.res-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ── RESERVATION SUBMIT ───────────────────────────────────────────────────
+function submitRes(e){
+  e.preventDefault();
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),4500);
+  e.target.reset();
+}
+
+// ── SET DATE MIN ─────────────────────────────────────────────────────────
+document.getElementById('resDate').min=new Date().toISOString().split('T')[0];
+
+// ── SCROLL REVEAL ────────────────────────────────────────────────────────
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
+},{threshold:0.1});
+document.querySelectorAll('.rv').forEach(el=>revObs.observe(el));
+
+// ── RATING BAR ANIMATION ─────────────────────────────────────────────────
+const barObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.rb-fill').forEach(bar=>{
+        setTimeout(()=>bar.style.width=bar.dataset.w+'%',200);
+      });
+      barObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.3});
+const rb=document.getElementById('ratingBreakdown');
+if(rb) barObs.observe(rb);
+
+// ── REDUCED MOTION ───────────────────────────────────────────────────────
+if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+  document.querySelector('.reviews-scroll')?.style.setProperty('animation','none');
+  document.querySelector('.marquee-track')?.style.setProperty('animation','none');
+}
+</script>
+</body>
+</html>
